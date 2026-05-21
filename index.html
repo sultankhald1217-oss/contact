@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContactHub - Smart Contact Manager</title>
+
+    <!-- Font Awesome Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- SweetAlert CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+      rel="stylesheet"
+    />
+
+
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+
+    <div class="ambient-bg">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+    </div>
+
+    <!-- ── NAV BAR ── -->
+    <nav class="topbar">
+      <div class="topbar-wrap">
+        <!-- Brand -->
+        <a class="brand" href="#">
+          <div class="brand-mark">
+            <i class="fas fa-address-book"></i>
+          </div>
+          <div class="brand-copy">
+            <h1 class="brand-name">Contact<em>Hub</em></h1>
+            <small class="brand-tag">Smart Contact Manager</small>
+          </div>
+        </a>
+
+        <!-- Nav right -->
+        <div class="nav-tools">
+          <button class="tool-btn hide-mobile">
+            <i class="fas fa-bell"></i>
+          </button>
+          <button class="tool-btn hide-mobile">
+            <i class="fas fa-gear"></i>
+          </button>
+          <button id="btn-new-contact" class="cta-btn">
+            <i class="fas fa-plus"></i>
+            <span class="cta-long">Add Contact</span>
+            <span class="cta-short">Add</span>
+          </button>
+          <figure class="user-badge">
+            <img src="./imgs/avatar-4 (1).jpg" alt="Profile" />
+          </figure>
+        </div>
+      </div>
+    </nav>
+
+    <div class="page-shell">
+      <div class="page-wrap">
+        <section class="summary-row">
+          <div class="pill-card">
+            <div class="pill-glyph glyph-blue">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="pill-data">
+              <p class="pill-lbl">Total</p>
+              <p class="pill-val" id="num-total">0</p>
+            </div>
+          </div>
+          <div class="pill-card">
+            <div class="pill-glyph glyph-gold"><i class="fas fa-star"></i></div>
+            <div class="pill-data">
+              <p class="pill-lbl">Favorites</p>
+              <p class="pill-val" id="num-favs">0</p>
+            </div>
+          </div>
+          <div class="pill-card">
+            <div class="pill-glyph glyph-red">
+              <i class="fas fa-heart-pulse"></i>
+            </div>
+            <div class="pill-data">
+              <p class="pill-lbl">Emergency</p>
+              <p class="pill-val" id="num-sos">0</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two-column layout -->
+        <div class="dual-col">
+          <!-- Left column: Contacts -->
+          <div class="directory-col">
+            <header class="dir-head">
+              <div class="dir-title-block">
+                <h2 class="dir-title">All Contacts</h2>
+                <p class="dir-sub">
+                  Manage and organize your
+                  <span id="count-label">0</span> contacts
+                </p>
+              </div>
+              <div class="search-bar">
+                <i class="fas fa-magnifying-glass search-glass"></i>
+                <input
+                  id="search-field"
+                  type="text"
+                  class="search-input"
+                  placeholder="Search by name, phone, or email..."
+                  autocomplete="off"
+                />
+              </div>
+            </header>
+
+            <div id="card-grid" class="card-grid">
+              <div class="no-results">
+                <div class="no-icon"><i class="fas fa-address-book"></i></div>
+                <p class="no-title">No contacts found</p>
+                <p class="no-hint">Click "Add Contact" to get started</p>
+              </div>
+            </div>
+          </div>
+
+          
+          <aside class="panel-col desktop-panels">
+            <div class="panel">
+              <div class="panel-top fav-top">
+                <div class="panel-ico glyph-gold">
+                  <i class="fas fa-star"></i>
+                </div>
+                <div>
+                  <h3 class="panel-title">Favorites</h3>
+                  <p class="panel-sub">Quick access to starred contacts</p>
+                </div>
+              </div>
+              <div class="panel-body" id="fav-panel">
+                <p class="panel-empty">No favorites yet</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-top sos-top">
+                <div class="panel-ico glyph-red">
+                  <i class="fas fa-heart-pulse"></i>
+                </div>
+                <div>
+                  <h3 class="panel-title">Emergency</h3>
+                  <p class="panel-sub">Important contacts for urgent calls</p>
+                </div>
+              </div>
+              <div class="panel-body" id="sos-panel">
+                <p class="panel-empty">No emergency contacts</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Mobile Sidebar -->
+        <div class="mobile-panels">
+          <div class="panel">
+            <div class="panel-top fav-top">
+              <div class="panel-ico glyph-gold sm">
+                <i class="fas fa-star"></i>
+              </div>
+              <div>
+                <h3 class="panel-title">Favorites</h3>
+                <p class="panel-sub">Quick access</p>
+              </div>
+            </div>
+            <div class="panel-body" id="fav-panel-m">
+              <p class="panel-empty">No favorites yet</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-top sos-top">
+              <div class="panel-ico glyph-red sm">
+                <i class="fas fa-heart-pulse"></i>
+              </div>
+              <div>
+                <h3 class="panel-title">Emergency</h3>
+                <p class="panel-sub">Urgent contacts</p>
+              </div>
+            </div>
+            <div class="panel-body" id="sos-panel-m">
+              <p class="panel-empty">No emergency contacts</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MODAL DIALOG ── -->
+    <div id="dialog-overlay" class="dialog-overlay" aria-hidden="true">
+      <div id="dialog-backdrop" class="dialog-veil"></div>
+      <article class="dialog-box">
+        <div class="dialog-header">
+          <h2 id="dialog-heading">Add New Contact</h2>
+          <button id="btn-close-dialog" class="close-x" aria-label="Close">
+            <i class="fas fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="entry-form" class="entry-form" novalidate>
+          <!-- Avatar Upload -->
+          <div class="photo-section">
+            <div id="photo-ring" class="photo-ring">
+              <i class="fas fa-user"></i>
+            </div>
+            <label class="photo-pick">
+              <i class="fas fa-camera"></i>
+              <span>Change Photo</span>
+              <input type="file" id="photo-file" accept="image/*" hidden />
+            </label>
+            <input type="hidden" id="photo-data" />
+          </div>
+
+          <!-- Full Name -->
+          <div class="field-wrap">
+            <label class="field-label"
+              >Full Name <span class="required">*</span></label
+            >
+            <input
+              id="f-name"
+              type="text"
+              class="field-input"
+              placeholder="Enter full name"
+              autocomplete="off"
+            />
+            <span id="err-name" class="field-err"
+              >Name should be 2–50 letters and spaces only</span
+            >
+          </div>
+
+          <!-- Phone Number -->
+          <div class="field-wrap">
+            <label class="field-label"
+              >Phone Number <span class="required">*</span></label
+            >
+            <input
+              id="f-phone"
+              type="text"
+              class="field-input"
+              placeholder="e.g., 01012345678"
+              autocomplete="off"
+            />
+            <span id="err-phone" class="field-err"
+              >Please enter a valid Egyptian phone number (010 / 011 / 012 /
+              015)</span
+            >
+          </div>
+
+          <!-- Email -->
+          <div class="field-wrap">
+            <label class="field-label">Email Address</label>
+            <input
+              id="f-email"
+              type="text"
+              class="field-input"
+              placeholder="name@example.com"
+              autocomplete="off"
+            />
+            <span id="err-email" class="field-err"
+              >Please enter a valid email address</span
+            >
+          </div>
+
+          <!-- Address -->
+          <div class="field-wrap">
+            <label class="field-label">Address</label>
+            <input
+              id="f-address"
+              type="text"
+              class="field-input"
+              placeholder="Enter address"
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Group -->
+          <div class="field-wrap">
+            <label class="field-label">Group</label>
+            <select id="f-group" class="field-input field-select">
+              <option value="">Select a group</option>
+              <option value="family">Family</option>
+              <option value="friends">Friends</option>
+              <option value="work">Work</option>
+              <option value="school">School</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <!-- Notes -->
+          <div class="field-wrap">
+            <label class="field-label">Notes</label>
+            <textarea
+              id="f-notes"
+              class="field-input field-area"
+              rows="2"
+              placeholder="Add notes about this contact"
+            ></textarea>
+          </div>
+
+          <!-- Checkboxes -->
+          <div class="check-row">
+            <label class="check-item">
+              <input type="checkbox" id="f-starred" class="check-box" />
+              <span class="check-copy"
+                ><i class="fas fa-star gold-i"></i>Favorite</span
+              >
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="f-sos" class="check-box" />
+              <span class="check-copy"
+                ><i class="fas fa-heart-pulse red-i"></i>Emergency</span
+              >
+            </label>
+          </div>
+
+          <input type="hidden" id="f-id" />
+
+          <!-- Form Actions -->
+          <div class="form-btns">
+            <button type="button" id="btn-cancel-dialog" class="btn-ghost">
+              Cancel
+            </button>
+            <button type="submit" id="btn-save" class="btn-solid">
+              <i class="fas fa-check"></i> Save Contact
+            </button>
+          </div>
+        </form>
+      </article>
+    </div>
+
+    <!-- ── TOAST NOTIFICATION ── -->
+    <div id="snackbar" class="snackbar">
+      <i id="snack-icon" class="fas fa-check-circle snack-ico"></i>
+      <span id="snack-text">Contact saved!</span>
+    </div>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
